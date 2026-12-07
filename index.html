@@ -2,147 +2,117 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clipora AI</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;background:#0b0b18;color:white;
-font-family:Arial,sans-serif;
-}
-header{
-padding:22px 7%;border-bottom:1px solid #29283d;
-display:flex;justify-content:space-between;
-}
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-main{max-width:850px;margin:55px auto;padding:20px;text-align:center}
+body{margin:0;background:#0b0b18;color:white;font-family:Arial}
+header{padding:22px 7%;border-bottom:1px solid #29283d}
+.logo{font-size:26px;font-weight:bold;color:#a78bfa}
+main{max-width:800px;margin:55px auto;padding:20px;text-align:center}
 h1{font-size:40px}
 h1 span{color:#a78bfa}
 p{color:#aaa;line-height:1.6}
-.panel{
-background:#17172a;border:1px solid #34304e;
-border-radius:18px;padding:28px;margin-top:30px;
-}
-.upload{
-display:block;padding:35px 15px;
-border:2px dashed #8060d8;border-radius:12px;
-cursor:pointer;margin:20px 0;
-}
-.upload input{max-width:100%;margin-top:15px}
-button{
-background:#8055ed;color:white;border:0;
-padding:16px;border-radius:10px;
-font-size:16px;font-weight:bold;
-width:100%;cursor:pointer;
-}
-video{width:100%;max-height:400px;margin:15px 0;
-border-radius:12px;background:black}
+.panel{background:#17172a;border:1px solid #34304e;border-radius:18px;padding:28px;margin-top:30px}
+input{width:100%;padding:17px;background:#0d0d1c;border:1px solid #484264;border-radius:10px;color:white;margin:15px 0;font-size:15px}
+button{width:100%;padding:16px;background:#8055ed;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#6940d5}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:20px}
 #preview,#message{display:none}
-.features{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:15px;margin-top:25px;
-}
-.feature{
-background:#17172a;padding:18px;
-border-radius:12px;border:1px solid #302d46;
-}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.feature{background:#17172a;padding:18px;border-radius:12px}
+#message{color:#c4b5fd;margin-top:20px}
 footer{text-align:center;color:#777;padding:30px}
-@media(max-width:600px){
-h1{font-size:30px}
-.features{grid-template-columns:1fr}
-}
+@media(max-width:600px){h1{font-size:30px}.features{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">Clipora AI</div>
-<div>VIDEO STUDIO</div>
-</header>
+<header><div class="logo">Clipora AI ✨</div></header>
 
 <main>
-<p>YOUR PERSONAL VIDEO EDITOR</p>
-<h1>Turn Videos Into <span>Shorts</span></h1>
-<p>Upload your video and prepare it for AI clipping.</p>
+<p>YOUR PERSONAL AI VIDEO EDITOR</p>
+<h1>Turn Podcasts Into <span>Viral Shorts</span></h1>
+<p>Find powerful motivational moments and create short videos.</p>
 
 <div class="panel">
-<h2>Upload Your Video</h2>
-<p>Select a video from your device.</p>
+<h2>Paste YouTube Link</h2>
+<p>Enter a YouTube video link you own or have permission to edit.</p>
 
-<label class="upload">
-<span>📁 Choose Video From Device</span><br>
-<input type="file" id="videoFile" accept="video/*">
-</label>
+<input id="youtubeLink" type="url"
+placeholder="Paste YouTube URL here...">
+
+<button onclick="previewVideo()">Preview My Video →</button>
 
 <div id="preview">
-<h3>Your Video Preview</h3>
-<video id="player" controls></video>
-<p id="fileInfo"></p>
-<button onclick="prepareVideo()">Generate 10 Clips ✨</button>
+<iframe id="player" allowfullscreen></iframe>
+<p>Video preview loaded successfully!</p>
+<p>Target: 10 clips · 30–60 seconds · 9:16</p>
+<button onclick="generate()">Generate 10 Clips ✨</button>
 </div>
 
-<p id="message"></p>
+<div id="message"></div>
 </div>
 
 <div class="features">
 <div class="feature">
-<h2>✂️</h2>
-<strong>10 Short Clips</strong>
-<p>Vertical 9:16 format</p>
+<h2>✂️</h2><b>10 Clips</b>
+<p>Best moments</p>
 </div>
 <div class="feature">
-<h2>💬</h2>
-<strong>AI Captions</strong>
+<h2>💬</h2><b>AI Captions</b>
 <p>Automatic subtitles</p>
 </div>
 <div class="feature">
-<h2>⬇️</h2>
-<strong>No Watermark</strong>
-<p>Clean exports</p>
+<h2>📱</h2><b>9:16 Format</b>
+<p>Shorts ready</p>
 </div>
 </div>
 </main>
 
-<footer>Clipora AI © 2026</footer>
+<footer>Clipora AI © 2026 · Personal Edition</footer>
 
 <script>
-var selectedVideo = null;
-var videoURL = null;
+function getVideoId(url){
+try{
+let u=new URL(url);
+if(u.hostname==="youtu.be")
+return u.pathname.substring(1).split("/")[0];
 
-document.getElementById("videoFile").addEventListener("change",function(){
-var file=this.files[0];
-var message=document.getElementById("message");
+if(u.hostname.endsWith("youtube.com")){
+if(u.pathname==="/watch")
+return u.searchParams.get("v");
+if(u.pathname.startsWith("/shorts/")||
+u.pathname.startsWith("/embed/"))
+return u.pathname.split("/")[2];
+}
+}catch(e){}
+return null;
+}
 
-if(!file)return;
+function previewVideo(){
+let url=document.getElementById("youtubeLink").value.trim();
+let id=getVideoId(url);
+let msg=document.getElementById("message");
 
-if(!file.type.match(/^video\//)){
-message.style.display="block";
-message.textContent="Please select a video file.";
+if(!id){
+msg.style.display="block";
+msg.textContent="Please enter a valid YouTube video link.";
 return;
 }
 
-if(videoURL)URL.revokeObjectURL(videoURL);
+document.getElementById("player").src=
+"https://www.youtube.com/embed/"+encodeURIComponent(id);
 
-selectedVideo=file;
-videoURL=URL.createObjectURL(file);
-
-document.getElementById("player").src=videoURL;
 document.getElementById("preview").style.display="block";
-document.getElementById("fileInfo").textContent=
-"Selected: "+file.name+" | "+(file.size/1048576).toFixed(1)+" MB";
+msg.style.display="none";
+}
 
-message.style.display="none";
-});
-
-function prepareVideo(){
-var message=document.getElementById("message");
-if(!selectedVideo)return;
-
-message.style.display="block";
-message.textContent=
-"Video selected successfully! The AI processing engine is not connected yet. Your video has not been uploaded or processed.";
+function generate(){
+let msg=document.getElementById("message");
+msg.style.display="block";
+msg.textContent=
+"YouTube preview is ready! The AI clipping engine is not connected yet. Authorized video source and processing backend are still required.";
 }
 </script>
-
 </body>
 </html>
