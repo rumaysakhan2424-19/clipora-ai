@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clipora AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#0b0b18;
+color:white;
+}
+header{
+padding:22px 7%;
+border-bottom:1px solid #29283d;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.logo span{color:white}
+main{max-width:850px;margin:65px auto;padding:20px;text-align:center}
+h1{font-size:42px;margin-bottom:12px}
+h1 span{color:#a78bfa}
+p{color:#aaa}
+.panel{
+background:#17172a;
+border:1px solid #34304e;
+border-radius:18px;
+padding:30px;
+margin-top:35px;
+}
+input{
+width:100%;
+padding:17px;
+border-radius:10px;
+border:1px solid #484264;
+background:#0d0d1c;
+color:white;
+font-size:15px;
+margin:15px 0;
+}
+button{
+background:#8055ed;
+color:white;
+border:0;
+padding:16px 25px;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+width:100%;
+}
+button:hover{background:#6940d5}
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:30px;
+}
+.feature{
+background:#17172a;
+padding:20px 10px;
+border-radius:12px;
+border:1px solid #302d46;
+}
+.feature strong{display:block;margin:10px}
+#message{margin-top:20px;color:#c4b5fd}
+footer{text-align:center;color:#777;padding:30px}
+@media(max-width:600px){
+h1{font-size:32px}
+.features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Clipora <span>AI</span></div>
+<div>AI VIDEO STUDIO</div>
+</header>
+
+<main>
+<p>YOUR PERSONAL AI VIDEO EDITOR</p>
+<h1>Turn Videos Into <span>Viral Shorts</span></h1>
+<p>Transform your long videos into engaging short clips.</p>
+
+<div class="panel">
+<h2>Start Creating</h2>
+<p>Paste a link to a video you own or have permission to edit.</p>
+<input id="videoLink" type="url" placeholder="Paste your video URL here...">
+<button onclick="generateClips()">Generate 10 Clips →</button>
+<div id="message"></div>
+</div>
+
+<div class="features">
+<div class="feature">
+<h2>✂️</h2>
+<strong>10 Short Clips</strong>
+<p>Vertical 9:16 format</p>
+</div>
+<div class="feature">
+<h2>💬</h2>
+<strong>AI Captions</strong>
+<p>Automatic subtitles</p>
+</div>
+<div class="feature">
+<h2>⬇️</h2>
+<strong>No Watermark</strong>
+<p>Clean exports</p>
+</div>
+</div>
+</main>
+
+<footer>© 2026 Clipora AI · Create Something Amazing</footer>
+
+<script>
+function generateClips(){
+const link=document.getElementById("videoLink").value;
+const message=document.getElementById("message");
+if(!link){
+message.textContent="Please paste a video link first!";
+return;
+}
+if(!/^https?:\/\//i.test(link)){
+message.textContent="Please enter a valid video URL.";
+return;
+}
+message.textContent="Your dashboard is ready! Video processing will be connected in the next development step.";
+}
+</script>
+</body>
+</html>
